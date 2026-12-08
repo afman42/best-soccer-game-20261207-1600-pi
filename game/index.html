@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c2329">
+<link rel="icon" href="data:,">
+<title>Lantern League — The Midnight Cup</title>
+<style>
+:root{color-scheme:dark;--ink:#0b2429;--mint:#6ee7cd;--cream:#f6e4ab;--muted:#a2b7a6;--coral:#ff896d}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08171d;font-family:"Trebuchet MS",Arial,sans-serif;color:#f0f1dc}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid var(--cream);outline-offset:4px}button:hover{filter:brightness(1.15)}button:active{transform:translateY(1px)}[hidden]{display:none!important}.veil{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,18,22,.29);padding:92px 24px 82px}.card{position:relative;width:min(1060px,92vw);border:1px solid #517267;border-radius:22px;background:linear-gradient(120deg,rgba(13,37,43,.98),rgba(12,35,39,.96));box-shadow:0 30px 90px #041419aa;overflow:hidden}.title-grid{display:grid;grid-template-columns:1.25fr 1fr;min-height:476px}.identity{padding:36px 42px;position:relative;overflow:hidden;border-right:1px solid #3a554e}.identity:before{content:"";width:300px;height:300px;border:1px solid #6ee7cd15;border-radius:50%;position:absolute;left:300px;top:220px}.eyebrow{display:flex;align-items:center;gap:10px;letter-spacing:2.4px;font-size:11px;color:var(--mint);font-weight:800}.lamp{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--cream);box-shadow:0 0 20px #f6dc8590}h1{margin:25px 0 18px;font-size:78px;line-height:.88;letter-spacing:-5px;font-weight:900}h1 span{display:block;color:var(--cream);font-style:italic;letter-spacing:-3px}p{line-height:1.6;margin:12px 0;color:#adbfaf;font-size:14px}.lead{font-size:18px;color:#e7ecdb;font-weight:700;line-height:1.4;max-width:330px}.ruleline{display:flex;gap:25px;margin-top:28px;color:#c7d7bf;font-size:10px;letter-spacing:1px}.ruleline b{display:block;font-size:23px;letter-spacing:0;color:var(--mint);margin-bottom:4px}.settings{padding:32px 34px}.settings h2{font-size:19px;letter-spacing:-.3px;margin:0 0 7px}.caption{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#91ac9d;margin:20px 0 8px}.segments{display:flex;gap:5px;padding:4px;border-radius:9px;background:#071f24;border:1px solid #2b4a42}.segments button{flex:1;border:0;background:transparent;padding:9px 6px;border-radius:5px;color:#afbfad;font-size:12px;font-weight:700}.segments button.active{background:#284e45;color:#b0f4dc;box-shadow:inset 0 0 0 1px #477365}.primary,.secondary{display:block;width:100%;border-radius:9px;font-size:13px;font-weight:900;letter-spacing:.8px;padding:15px 12px;text-align:left}.primary{margin-top:25px;background:var(--mint);color:#143333;border:1px solid #8bf8df}.primary .arrow,.secondary .arrow{float:right}.secondary{margin-top:9px;border:1px solid #5d6550;background:#2c3b32;color:var(--cream);padding:12px}.quiet{background:none;border:0;font-size:11px;color:#b4c5b0;padding:14px 0 0;text-decoration:underline;text-underline-offset:4px}.menu-footer{border-top:1px solid #3a554e;padding:12px 24px;display:flex;justify-content:space-between;color:#8ea79b;font-size:10px;letter-spacing:1.4px}.compact{width:min(710px,92vw);padding:32px 42px}.compact .eyebrow{justify-content:center}.compact h2{text-align:center;font-size:42px;color:var(--cream);margin:18px 0 10px;letter-spacing:-1.5px}.compact p{text-align:center}.final-score{font-size:68px;font-weight:900;text-align:center;letter-spacing:8px;margin:18px 0;color:#f3e8bd}.versus{display:flex;justify-content:space-around;color:var(--mint);font-size:16px;font-weight:900;letter-spacing:2px}.versus span:last-child{color:var(--coral)}.stats{border-top:1px solid #35534c;margin:20px 0;padding-top:14px;display:flex;justify-content:space-around;text-align:center;color:#acbeab;font-size:11px}.stats b{display:block;font-size:18px;color:#ecedda;margin-bottom:6px}.row{display:flex;gap:12px;align-items:center}.row>*{flex:1}.row .secondary{margin-top:25px;padding:15px}.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.help-grid section{padding:16px;border:1px solid #35584f;border-radius:10px;background:#0c2026}.help-grid h3{font-size:13px;color:var(--mint);margin:0 0 12px}.help-grid section:nth-child(2) h3{color:var(--coral)}dl{margin:0;display:grid;grid-template-columns:1fr 1.3fr;gap:8px;font-size:12px}dt{color:#99b5a3}dd{margin:0;color:#eef0db;font-weight:700}.tip{padding:12px;background:#243c32;border-radius:8px;color:#d8dbb5!important;font-size:12px!important}.top-buttons{position:fixed;right:29px;top:83px;display:flex;gap:8px}.top-buttons button{border:1px solid #3b5c51;background:#102a2e;color:#c3d3bd;border-radius:6px;padding:5px 9px;font-size:10px}.status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:850px){.title-grid{grid-template-columns:1.1fr 1fr;min-height:0}.identity{padding:26px}h1{font-size:55px;letter-spacing:-3px}.settings{padding:24px}.lead{font-size:15px}.ruleline{gap:15px}.menu-footer{font-size:8px}.compact{padding:24px}.top-buttons{top:70px}.veil{padding:72px 12px}.card{max-height:calc(100vh - 150px);overflow:auto}}
+@media(max-height:650px){.card{transform:scale(.83);width:1000px;max-width:none;flex-shrink:0}.veil{padding:35px 0}.top-buttons{top:4px}h1{font-size:64px}.identity{padding:25px 38px}.settings{padding:20px 30px}.title-grid{min-height:0}.caption{margin-top:12px}.primary{margin-top:16px}.ruleline{margin-top:18px}.compact{width:710px}.compact h2{font-size:34px;margin:12px 0}.help-grid{margin:12px 0}}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Lantern League soccer pitch. Tide attacks right, Ember attacks left."></canvas>
+<div class="top-buttons" id="toolbar"><button id="help-button" aria-label="Show controls">? CONTROLS</button><button id="pause-button">Ⅱ PAUSE</button><button id="mute-button">♫ ON</button></div>
+<div class="veil" id="title">
+ <main class="card">
+  <div class="title-grid">
+   <section class="identity">
+    <div class="eyebrow"><i class="lamp"></i> THE MIDNIGHT CUP / VOL. 01</div>
+    <h1>LANTERN<span>LEAGUE</span></h1>
+    <div class="lead">Small teams. Big nights.<br>Leave it all under the lights.</div>
+    <p>Find the pass. Feel the momentum.<br>One more goal before the city wakes.</p>
+    <div class="ruleline"><div><b>05v05</b>FAST FOOTBALL</div><div><b>02:00</b>ON THE CLOCK</div><div><b>03</b>GOALS TO WIN</div></div>
+   </section>
+   <section class="settings">
+    <h2>Your night. Your match.</h2><p style="margin:0;font-size:12px">Tide in mint. Ember in coral. Who owns the lights?</p>
+    <div class="caption">01 / Line-up</div>
+    <div class="segments" id="players-options"><button class="active" data-local="false" aria-pressed="true">1P vs AI</button><button data-local="true" aria-pressed="false">2P local</button></div>
+    <div class="caption">02 / Opposition</div>
+    <div class="segments" id="difficulty-options"><button data-difficulty="Easy" aria-pressed="false">Easy</button><button class="active" data-difficulty="Normal" aria-pressed="true">Normal</button><button data-difficulty="Hard" aria-pressed="false">Hard</button></div>
+    <button id="start-button" class="primary">KICK OFF <span class="arrow">ENTER ↗</span></button>
+    <button id="penalty-button" class="secondary">PENALTY SHOOTOUT <span class="arrow">◎</span></button>
+    <button id="title-help" class="quiet">Learn the controls & the little tricks →</button>
+   </section>
+  </div>
+  <footer class="menu-footer"><span>ORIGINAL ARCADE FOOTBALL</span><span>ONE KEYBOARD · NO DOWNLOADS · ALL HEART</span></footer>
+ </main>
+</div>
+<div class="veil" id="pause" hidden><section class="card compact"><div class="eyebrow"><i class="lamp"></i> TAKE A BREATHER</div><h2>The night can wait.</h2><p>Match paused. Your team will be right here.</p><button id="resume-button" class="primary">BACK TO THE PITCH <span class="arrow">P / ESC ↗</span></button><div class="row"><button id="restart-button" class="secondary">RESTART MATCH</button><button id="pause-menu" class="secondary">TITLE SCREEN</button></div></section></div>
+<div class="veil" id="help" hidden><section class="card compact"><div class="eyebrow">THE TOUCHLINE GUIDE</div><h2>Make your own magic.</h2><div class="help-grid"><section><h3>01 / TIDE · MINT</h3><dl><dt>Move / aim</dt><dd>W A S D</dd><dt>Pass</dt><dd>F</dd><dt>Power shot</dt><dd>Hold G, release</dd><dt>Sprint</dt><dd>Left Shift</dd><dt>Slide tackle</dt><dd>H</dd><dt>Nearest player</dt><dd>Q</dd></dl></section><section><h3>02 / EMBER · CORAL</h3><dl><dt>Move / aim</dt><dd>Arrow keys</dd><dt>Pass</dt><dd>K</dd><dt>Power shot</dt><dd>Hold L, release</dd><dt>Sprint</dt><dd>Right Shift</dd><dt>Slide tackle</dt><dd>;</dd><dt>Nearest player</dt><dd>O</dd></dl></section></div><p class="tip">Hold shoot to build power. Steer with movement keys; stand still to aim at goal. Pass toward a teammate. Selection follows the ball automatically; Q / O picks the nearest player. Sprint uses the bar beneath your shirt.</p><p style="font-size:12px">Two minutes or first to 3. The ball rebounds off the touchlines.<br>Penalties: up / down to aim or guide your keeper. Best of five, then sudden death.<br>P / Esc pause · M mute · R restart · F1 controls</p><button id="help-close" class="primary">GOT IT — LET'S PLAY <span class="arrow">↗</span></button></section></div>
+<div class="veil" id="end" hidden><section class="card compact"><div class="eyebrow"><i class="lamp"></i> FULL-TIME / THE MIDNIGHT CUP</div><h2 id="winner">Tide owns the night.</h2><p id="result-description">The whistle blows. The city keeps the memory.</p><div class="versus"><span>TIDE</span><span>EMBER</span></div><div class="final-score" id="final-score">3 : 2</div><div class="stats" id="final-stats"></div><div class="row"><button id="rematch-button" class="primary">ONE MORE MATCH <span class="arrow">ENTER ↗</span></button><button id="end-menu" class="secondary">BACK TO TITLE</button></div></section></div>
+<p id="status" class="status" role="status" aria-live="polite">Lantern League. Press Enter to kick off. F1 shows controls.</p>
+<script src="./src/config.js"></script>
+<script src="./src/random.js"></script>
+<script src="./src/world.js"></script>
+<script src="./src/input.js"></script>
+<script src="./src/audio.js"></script>
+<script src="./src/render.js"></script>
+<script src="./src/shots.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>
